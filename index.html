@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pablo A. Garduza C.| Portafolio de Finanzas Corporativas y Business Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2537;
+      --blue: #1B4965;
+      --amber: #D97706;
+      --red: #B91C1C;
+      --bg: #F4F6F9;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #FFFFFF;
+      padding: 3.5rem 1.5rem 3rem;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #CBD5E1;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    header h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    header p {
+      max-width: 720px;
+      color: #E2E8F0;
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: #FFFFFF; color: var(--navy); }
+    .btn-outline { background: transparent; color: #FFFFFF; border-color: rgba(255,255,255,0.35); }
+    .btn-navy { background: var(--navy); color: #FFFFFF; }
+    .btn-light { background: var(--bg); color: var(--navy); border-color: var(--border); }
+
+    main { padding: 2.5rem 1.5rem 4rem; }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 37, 55, 0.05);
+      margin-bottom: 2rem;
+    }
+    .project-header {
+      padding: 1.75rem 1.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .tag {
+      background: #EFF6FF;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+    .project-header h2 {
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .project-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      padding: 1.25rem 1.75rem;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+    .kpi-value { font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-top: 0.2rem; }
+    .kpi-value.alert { color: var(--red); }
+
+    .gallery {
+      padding: 1.5rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+    .viewer-frame {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+      cursor: zoom-in;
+    }
+    .viewer-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .viewer-caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-body {
+      padding: 1.5rem 1.75rem 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+    }
+    .project-body h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.65rem;
+    }
+    .project-body ul {
+      padding-left: 1.15rem;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .project-body li { margin-bottom: 0.5rem; }
+
+    .project-footer {
+      padding: 1.25rem 1.75rem;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .note { font-size: 0.82rem; color: var(--muted); }
+
+    .skills-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .skills-box h3 { font-size: 0.98rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .skills-box p { font-size: 0.9rem; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 55, 0.9);
+      z-index: 100;
+      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 96%;
+      max-height: 92vh;
+      border-radius: 6px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="eyebrow">Portafolio de Finanzas &amp; Business Intelligence</div>
+      <h1>Pablo A. Garduza C.</h1>
+      <p>
+        Licenciado en Contaduría Pública y Finanzas enfocado en la optimización de procesos y análisis financiero.
+      </p>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/pablo-alejandro-garduza/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/Pablo-Finanzas" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title" id="proyectos">Proyectos Destacados</h2>
+
+    <!-- PROYECTO 1 -->
+    <article class="project-card">
+      <div class="project-header">
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX &amp; Power Query</span>
+          <span class="tag">NIF B-15</span>
+          <span class="tag">Tesorería &amp; Covenants</span>
+          <span class="tag">SIE Banxico</span>
+        </div>
+        <h2>Monitor Financiero de Tesorería, Riesgo Cambiario y Covenants</h2>
+        <p>
+          Tablero ejecutivo de 3 vistas sobre modelo en esquema de estrella (2022–2026) que integra
+          cuentas por pagar en USD, deuda bancaria a tasa variable y caja operativa con series
+          históricas reales de Banxico (TC FIX, TIIE 28D, TIIE Fondeo y CETES 28D).
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Desviación EBITDA (2022–2026)</div>
+          <div class="kpi-value">-$45.8M MXN</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Costo Oportunidad Caja Ociosa</div>
+          <div class="kpi-value">$6.35M MXN</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Exposición Abierta USD</div>
+          <div class="kpi-value">$1.02M USD</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Cobertura Estresada (2026)</div>
+          <div class="kpi-value alert">2.21x (Incumple &lt;2.50x)</div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" onclick="showSlide(0, this)">01 | Resumen Ejecutivo</button>
+          <button class="tab-btn" onclick="showSlide(1, this)">02 | Riesgo Cambiario</button>
+          <button class="tab-btn" onclick="showSlide(2, this)">03 | Simulador de Estrés</button>
+          <button class="tab-btn" onclick="showSlide(3, this)">04 | Modelo Estrella</button>
+        </div>
+
+        <div class="viewer-frame" onclick="openModal()">
+          <img id="mainSlide"
+               src="https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/01_resumen_ejecutivo.png"
+               alt="Vista del tablero financiero en Power BI" />
+        </div>
+        <div class="viewer-caption">
+          <span id="slideCaption">EBITDA Real vs. Presupuesto, deuda bancaria frente a cobertura de intereses (2.50x) e ineficiencia de caja ociosa.</span>
+          <span>Haz clic en la imagen para ampliar</span>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div>
+          <h3>Principales hallazgos financieros</h3>
+          <ul>
+            <li><strong>Paradoja de tesorería:</strong> La deuda creció a $97.6M MXN mientras se mantuvieron $17.2M MXN de efectivo ocioso al 0% frente a CETES 28D.</li>
+            <li><strong>Concentración cambiaria:</strong> ~40% de la exposición abierta ($406K USD) se concentra en un solo proveedor crítico.</li>
+            <li><strong>Sensibilidad del covenant:</strong> Un choque de +$1.50 MXN en dólar y +100 pb en TIIE recorta la cobertura a 2.21x; el riesgo cambiario (-$9.6M MXN) golpea casi 10 veces más fuerte que las tasas (+$0.96M MXN).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Arquitectura técnica y DAX</h3>
+          <ul>
+            <li><strong>Valuación NIF B-15:</strong> Relación inactiva activada con <code>USERELATIONSHIP</code> para separar fluctuación cambiaria realizada y no realizada al cierre.</li>
+            <li><strong>Saldos semiaditivos y base real/360:</strong> Deuda y caja valuadas al último corte del periodo e intereses iterados diferenciando TIIE 28D y TIIE Fondeo.</li>
+            <li><strong>Simulador What-If:</strong> Tres parámetros dinámicos de estrés con semáforo hexadecimal automático de cumplimiento contractual.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-footer">
+        <span class="note">Caso práctico con datos simulados y series reales de Banxico. Archivo .pbix disponible bajo solicitud.</span>
+        <div class="header-actions">
+          <a class="btn btn-navy" href="https://github.com/Pablo-Finanzas/monitor-tesoreria-powerbi/blob/main/Monitor_Tesoreria_Banxico.pdf" target="_blank" rel="noopener">Ver informe PDF (3 págs.)</a>
+          <a class="btn btn-light" href="https://github.com/Pablo-Finanzas/monitor-tesoreria-powerbi" target="_blank" rel="noopener">Documentación en GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <!--
+      PARA AGREGAR UN FUTURO PROYECTO:
+      Duplica todo el bloque <article class="project-card"> ... </article> aquí abajo
+      y actualiza el título, los KPIs, las rutas de imágenes y los enlaces a tu nuevo repositorio.
+    -->
+
+    <h2 class="section-title">Enfoque y Herramientas</h2>
+    <section class="skills-box">
+      <div>
+        <h3>Business Intelligence y Análisis</h3>
+        <p>Power BI Desktop, Power Query (M), modelado dimensional en estrella, lenguaje DAX y visualización orientada a dirección financiera.</p>
+      </div>
+      <div>
+        <h3>Modelado en Excel</h3>
+        <p>Excel avanzado: tablas dinámicas, Power Query, macros, Solver, análisis de escenarios y modelos financieros estructurados.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Pablo A. Garduza C. · Portafolio profesional alojado en GitHub Pages
+  </footer>
+
+  <div class="modal" id="imgModal" onclick="closeModal()">
+    <img id="modalImg" src="" alt="Vista ampliada del tablero" />
+  </div>
+
+  <script>
+    const slides = [
+      {
+        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/01_resumen_ejecutivo.png",
+        caption: "EBITDA Real vs. Presupuesto, deuda bancaria frente a cobertura de intereses (2.50x) e ineficiencia de caja ociosa."
+      },
+      {
+        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/02_riesgo_cambiario.png",
+        caption: "Tipo de cambio FIX vs. fluctuación realizada, exposición abierta por proveedor y tabla de auditoría NIF B-15."
+      },
+      {
+        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/03_simulador_estres.png",
+        caption: "Simulador What-If de choques en tipo de cambio, tasas Banxico y EBITDA con semáforo automático de covenant."
+      },
+      {
+        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/04_modelo_estrella.png",
+        caption: "Esquema en estrella con 4 tablas de hechos, relaciones activas e inactivas hacia Dim_Calendario y parámetros What-If."
+      }
+    ];
+
+    function showSlide(index, btn) {
+      document.getElementById("mainSlide").src = slides[index].src;
+      document.getElementById("slideCaption").textContent = slides[index].caption;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function openModal() {
+      document.getElementById("modalImg").src = document.getElementById("mainSlide").src;
+      document.getElementById("imgModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("imgModal").classList.remove("open");
+    }
+  </script>
+</body>
+</html>
