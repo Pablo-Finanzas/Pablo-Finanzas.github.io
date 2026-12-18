@@ -316,19 +316,19 @@
 
       <div class="gallery">
         <div class="tab-bar" role="tablist">
-          <button class="tab-btn active" onclick="showSlide(0, this)">01 | Resumen Ejecutivo</button>
-          <button class="tab-btn" onclick="showSlide(1, this)">02 | Riesgo Cambiario</button>
-          <button class="tab-btn" onclick="showSlide(2, this)">03 | Simulador de Estrés</button>
-          <button class="tab-btn" onclick="showSlide(3, this)">04 | Modelo Estrella</button>
+          <button class="tab-btn active" onclick="showSlide('tesoreria', 0, this)">01 | Resumen Ejecutivo</button>
+          <button class="tab-btn" onclick="showSlide('tesoreria', 1, this)">02 | Riesgo Cambiario</button>
+          <button class="tab-btn" onclick="showSlide('tesoreria', 2, this)">03 | Simulador de Estrés</button>
+          <button class="tab-btn" onclick="showSlide('tesoreria', 3, this)">04 | Modelo Estrella</button>
         </div>
 
-        <div class="viewer-frame" onclick="openModal()">
-          <img id="mainSlide"
+        <div class="viewer-frame" onclick="openModal('tesoreria')">
+          <img id="mainSlide-tesoreria"
                src="https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/01_resumen_ejecutivo.png"
-               alt="Vista del tablero financiero en Power BI" />
+               alt="Vista del tablero de Tesorería en Power BI" />
         </div>
         <div class="viewer-caption">
-          <span id="slideCaption">EBITDA Real vs. Presupuesto, deuda bancaria frente a cobertura de intereses (2.50x) e ineficiencia de caja ociosa.</span>
+          <span id="slideCaption-tesoreria">EBITDA Real vs. Presupuesto, deuda bancaria frente a cobertura de intereses (2.50x) e ineficiencia de caja ociosa.</span>
           <span>Haz clic en la imagen para ampliar</span>
         </div>
       </div>
@@ -357,10 +357,90 @@
       </div>
     </article>
 
+<!-- PROYECTO 2 -->
+    <article class="project-card">
+      <div class="project-header">
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX &amp; Power Query</span>
+          <span class="tag">FP&amp;A &amp; Cierre 9+3</span>
+          <span class="tag">Análisis PVM</span>
+          <span class="tag">INPC INEGI</span>
+        </div>
+        <h2>Monitor FP&amp;A de Estado de Resultados, PVM y Control OPEX</h2>
+        <p>
+          Tablero ejecutivo de 3 vistas sobre modelo en esquema de estrella (2024–2026) que integra
+          Estado de Resultados (P&amp;L) con proyección de cierre 9+3, descomposición Precio–Volumen–Mezcla,
+          control presupuestal de OPEX y deflación real con series del INPC (INEGI).
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Desviación EBITDA (2026 YTD)</div>
+          <div class="kpi-value">-$13.27M MXN</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Brecha Utilidad Bruta (PVM)</div>
+          <div class="kpi-value">-$10.35M MXN</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Sobrecosto OPEX (2026 YTD)</div>
+          <div class="kpi-value">+$2.92M MXN</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Crecimiento Real Ventas (INEGI)</div>
+          <div class="kpi-value alert">-0.06% (Costo +4.03%)</div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" onclick="showSlide('fpa', 0, this)">01 | Resumen P&amp;L</button>
+          <button class="tab-btn" onclick="showSlide('fpa', 1, this)">02 | PVM e Inflación</button>
+          <button class="tab-btn" onclick="showSlide('fpa', 2, this)">03 | Control OPEX</button>
+          <button class="tab-btn" onclick="showSlide('fpa', 3, this)">04 | Modelo Estrella</button>
+        </div>
+
+        <div class="viewer-frame" onclick="openModal('fpa')">
+          <img id="mainSlide-fpa"
+               src="https://raw.githubusercontent.com/Pablo-Finanzas/fpa-monitor-pvm-opex-powerbi/main/imagenes/01_resumen_pl.png"
+               alt="Vista del tablero de FP&amp;A en Power BI" />
+        </div>
+        <div class="viewer-caption">
+          <span id="slideCaption-fpa">Estado de Resultados YTD, proyección de cierre 9+3 frente a Presupuesto FY y evolución mensual de EBITDA.</span>
+          <span>Haz clic en la imagen para ampliar</span>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div>
+          <h3>Principales hallazgos financieros</h3>
+          <ul>
+            <li><strong>Compresión real de márgenes:</strong> Aunque las ventas crecieron +3.71% nominal, al descontar el INPC (3.78%) quedaron estancadas en -0.06% real frente a un costo de ventas de +4.03% real.</li>
+            <li><strong>Causas en Utilidad Bruta (-$10.35M):</strong> El alza de precios (+$5.95M) no compensó el encarecimiento del costo unitario (-$8.27M) ni la caída de volumen (-$6.26M), concentrada en Cuidado Personal (-$4.99M).</li>
+            <li><strong>Foco en OPEX variable (+$2.92M):</strong> El gasto fijo cerró en línea (+0.02%), mientras que Fletes (+$1.43M), Promociones (+$675K) y Almacenaje (+$504K) explican casi el 90% del sobrecosto operativo.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Arquitectura técnica y DAX</h3>
+          <ul>
+            <li><strong>P&amp;L dinámico y cierre 9+3:</strong> Matriz unificada con <code>SWITCH()</code> sobre <code>Dim_Estructura_PL</code>, cadenas de formato dinámico (<code>$</code>, <code>%</code>, <code>pp</code>) y bandera <code>Es_Cierre_Real</code> para combinar meses reales y forecast.</li>
+            <li><strong>Puente PVM iterativo:</strong> Descomposición a nivel SKU × Canal con <code>SUMX</code> y <code>KEEPFILTERS</code> que reconcilia al peso Volumen, Mezcla, Precio y Costo bajo cualquier filtro.</li>
+            <li><strong>Deflación Fisher y semáforos:</strong> Ecuación de Fisher integrada con el INPC (INEGI) y formato condicional invertido automáticamente según la naturaleza contable de cada cuenta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-footer">
+        <span class="note">Caso práctico con datos simulados y series reales de INEGI. Archivo .pbix disponible bajo solicitud.</span>
+      </div>
+    </article>
+
     <!--
       PARA AGREGAR UN FUTURO PROYECTO:
-      Duplica todo el bloque <article class="project-card"> ... </article> aquí abajo
-      y actualiza el título, los KPIs, las rutas de imágenes y los enlaces a tu nuevo repositorio.
+      Duplica un bloque <article class="project-card"> ... </article>, cambia el identificador
+      (ej. 'proyecto3') en los onclick e id, y agrega su arreglo dentro de `galleries` abajo.
     -->
 
     <h2 class="section-title">Enfoque y Herramientas</h2>
@@ -385,34 +465,55 @@
   </div>
 
   <script>
-    const slides = [
-      {
-        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/01_resumen_ejecutivo.png",
-        caption: "EBITDA Real vs. Presupuesto, deuda bancaria frente a cobertura de intereses (2.50x) e ineficiencia de caja ociosa."
-      },
-      {
-        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/02_riesgo_cambiario.png",
-        caption: "Tipo de cambio FIX vs. fluctuación realizada, exposición abierta por proveedor y tabla de auditoría NIF B-15."
-      },
-      {
-        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/03_simulador_estres.png",
-        caption: "Simulador What-If de choques en tipo de cambio, tasas Banxico y EBITDA con semáforo automático de covenant."
-      },
-      {
-        src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/04_modelo_estrella.png",
-        caption: "Esquema en estrella con 4 tablas de hechos, relaciones activas e inactivas hacia Dim_Calendario y parámetros What-If."
-      }
-    ];
+    const galleries = {
+      tesoreria: [
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/01_resumen_ejecutivo.png",
+          caption: "EBITDA Real vs. Presupuesto, deuda bancaria frente a cobertura de intereses (2.50x) e ineficiencia de caja ociosa."
+        },
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/02_riesgo_cambiario.png",
+          caption: "Tipo de cambio FIX vs. fluctuación realizada, exposición abierta por proveedor y tabla de auditoría NIF B-15."
+        },
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/03_simulador_estres.png",
+          caption: "Simulador What-If de choques en tipo de cambio, tasas Banxico y EBITDA con semáforo automático de covenant."
+        },
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-tesoreria-powerbi/main/imagenes/04_modelo_estrella.png",
+          caption: "Esquema en estrella con 4 tablas de hechos, relaciones activas e inactivas hacia Dim_Calendario y parámetros What-If."
+        }
+      ],
+      fpa: [
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/fpa-monitor-pvm-opex-powerbi/main/imagenes/01_resumen_pl.png",
+          caption: "Estado de Resultados YTD, proyección de cierre 9+3 frente a Presupuesto FY y evolución mensual de EBITDA."
+        },
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/fpa-monitor-pvm-opex-powerbi/main/imagenes/02_pvm_inflacion.png",
+          caption: "Puente Precio–Volumen–Mezcla de Utilidad Bruta y crecimiento real deflactado con INPC anual (INEGI)."
+        },
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/fpa-monitor-pvm-opex-powerbi/main/imagenes/03_control_opex.png",
+          caption: "Ranking de desviación por cuenta contable y matriz jerárquica por centro de costo y tipo de gasto."
+        },
+        {
+          src: "https://raw.githubusercontent.com/Pablo-Finanzas/fpa-monitor-pvm-opex-powerbi/main/imagenes/04_modelo_datos.png",
+          caption: "Esquema dimensional con tres tablas de hechos, cuatro dimensiones y tablas auxiliares para P&L y PVM."
+        }
+      ]
+    };
 
-    function showSlide(index, btn) {
-      document.getElementById("mainSlide").src = slides[index].src;
-      document.getElementById("slideCaption").textContent = slides[index].caption;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    function showSlide(projectId, index, btn) {
+      const slide = galleries[projectId][index];
+      document.getElementById("mainSlide-" + projectId).src = slide.src;
+      document.getElementById("slideCaption-" + projectId).textContent = slide.caption;
+      btn.closest(".tab-bar").querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
     }
 
-    function openModal() {
-      document.getElementById("modalImg").src = document.getElementById("mainSlide").src;
+    function openModal(projectId) {
+      document.getElementById("modalImg").src = document.getElementById("mainSlide-" + projectId).src;
       document.getElementById("imgModal").classList.add("open");
     }
 
