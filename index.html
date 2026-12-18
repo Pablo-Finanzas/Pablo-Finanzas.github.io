@@ -256,6 +256,74 @@
       border-radius: 6px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.45);
     }
+    .project-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.project-tab {
+  text-align: left;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.project-tab:hover {
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.project-tab .tab-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.project-tab .tab-title {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.project-tab.active {
+  background: #0f2537;
+  border-color: #0f2537;
+  box-shadow: 0 6px 18px rgba(15, 37, 55, 0.16);
+}
+
+.project-tab.active .tab-eyebrow {
+  color: #93c5fd;
+}
+
+.project-tab.active .tab-title {
+  color: #ffffff;
+}
+
+.project-card {
+  display: none;
+}
+
+.project-card.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
   </style>
 </head>
 <body>
@@ -276,9 +344,22 @@
 
   <main class="container">
     <h2 class="section-title" id="proyectos">Proyectos Destacados</h2>
+    
+    <!-- SELECTOR DE PROYECTOS -->
+    <div class="project-selector" role="tablist">
+      <button class="project-tab active" onclick="showProject('tesoreria', this)">
+        <span class="tab-eyebrow">Proyecto 01 · Tesorería &amp; Banxico</span>
+        <span class="tab-title">Monitor de Tesorería, Riesgo Cambiario y Covenants</span>
+      </button>
+
+      <button class="project-tab" onclick="showProject('fpa', this)">
+        <span class="tab-eyebrow">Proyecto 02 · FP&amp;A &amp; INEGI</span>
+        <span class="tab-title">Monitor FP&amp;A de Estado de Resultados, PVM y Control OPEX</span>
+      </button>
+    </div>
 
     <!-- PROYECTO 1 -->
-    <article class="project-card">
+    <article class="project-card active" id="proj-tesoreria">
       <div class="project-header">
         <div class="tags">
           <span class="tag">Power BI</span>
@@ -358,7 +439,7 @@
     </article>
 
 <!-- PROYECTO 2 -->
-    <article class="project-card">
+    <article class="project-card" id="proj-fpa">
       <div class="project-header">
         <div class="tags">
           <span class="tag">Power BI</span>
@@ -519,6 +600,12 @@
 
     function closeModal() {
       document.getElementById("imgModal").classList.remove("open");
+    }
+    function showProject(projectId, btn) {
+      document.querySelectorAll(".project-card").forEach(c => c.classList.remove("active"));
+      document.getElementById("proj-" + projectId).classList.add("active");
+      document.querySelectorAll(".project-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
     }
   </script>
 </body>
