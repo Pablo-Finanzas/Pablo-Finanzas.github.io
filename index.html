@@ -518,6 +518,88 @@
       </div>
     </article>
 
+<!-- PROYECTO 3 -->
+    <article class="project-card" id="proj-ccc">
+      <div class="project-header">
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX &amp; Power Query</span>
+          <span class="tag">Capital de Trabajo (CCC)</span>
+          <span class="tag">Aging &amp; Crédito</span>
+          <span class="tag">Pareto ABC</span>
+        </div>
+        <h2>Monitor de Capital de Trabajo: CCC, Cartera y Pareto ABC</h2>
+        <p>
+          Tablero ejecutivo de 4 vistas (3 principales + 1 <em>Drill-through</em> operativo) sobre modelo en esquema
+          de estrella (2025–2026) que audita el Ciclo de Conversión de Efectivo (CCC), la composición del KTNO,
+          el <em>Aging</em> dinámico de cartera con límites de crédito, el Pareto ABC (80/20) de inventarios y la
+          desviación de pagos a proveedores (CxP).
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Ciclo de Conversión (CCC)</div>
+          <div class="kpi-value">134.7 días</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">KTNO al Corte (Sep 2026)</div>
+          <div class="kpi-value">$65.27M MXN</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Cartera Vencida (CxC)</div>
+          <div class="kpi-value">30.01% ($14.73M)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Desviación Pago CxP</div>
+          <div class="kpi-value alert">-15.2 días (Anticipado)</div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" onclick="showSlide('ccc', 0, this)">01 | Resumen CCC</button>
+          <button class="tab-btn" onclick="showSlide('ccc', 1, this)">02 | Cartera y Crédito</button>
+          <button class="tab-btn" onclick="showSlide('ccc', 2, this)">03 | Inventarios y CxP</button>
+          <button class="tab-btn" onclick="showSlide('ccc', 3, this)">04 | Detalle Facturas</button>
+          <button class="tab-btn" onclick="showSlide('ccc', 4, this)">05 | Modelo Estrella</button>
+        </div>
+
+        <div class="viewer-frame" onclick="openModal('ccc')">
+          <img id="mainSlide-ccc"
+               src="https://raw.githubusercontent.com/Pablo-Finanzas/powerbi-working-capital-ccc/main/imagenes/01_resumen_ccc.png"
+               alt="Vista del tablero de Capital de Trabajo y CCC en Power BI" />
+        </div>
+        <div class="viewer-caption">
+          <span id="slideCaption-ccc">Evolución mensual 2025–2026 de CCC vs. KTNO, tendencia de DSO, DIO y DPO y composición del capital de trabajo al corte.</span>
+          <span>Haz clic en la imagen para ampliar</span>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div>
+          <h3>Principales hallazgos financieros</h3>
+          <ul>
+            <li><strong>Morosidad y excesos de crédito (DSO 82.6 días):</strong> Cartera abierta de $49.09M con 30.01% ($14.73M) vencido en Sector Público y Hospital Privado; 3 cuentas exceden su línea autorizada (hasta 149.87% en Consorcio Hospitalario Metropolitano).</li>
+            <li><strong>Inventario inmovilizado (DIO 88.8 días):</strong> Del almacén total ($30.61M), solo 5 SKUs clase A de especialidad concentran el 51.22% del valor con rotaciones críticas de 362.7 a 387.4 días.</li>
+            <li><strong>Fuga de liquidez en CxP (DPO 36.6 días):</strong> Los pagos a proveedores se ejecutan 15.2 días antes del plazo contractual en promedio (hasta -26.3 días en Implantes Ortopédicos Suizos), sacrificando financiamiento gratuito.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Arquitectura técnica y DAX</h3>
+          <ul>
+            <li><strong>Saldos al corte (Events in Progress):</strong> Reconstrucción histórica de saldos abiertos de CxC y CxP a cualquier cierre mensual combinada con <code>DATESYTD</code> para calcular DSO, DIO, DPO, CCC y KTNO.</li>
+            <li><strong>Aging dinámico y Drill-through:</strong> Tramos de morosidad mediante <code>Dim_Aging</code>, control de excesos con <code>SUMX</code> y días vencidos por factura usando <code>REMOVEFILTERS(Dim_Calendario)</code> e <code>ISINSCOPE</code>.</li>
+            <li><strong>Pareto ABC y auditoría CxP:</strong> Clasificación acumulada con línea de corte al 80% (<code>Corte Pareto 80%</code>) y desviación real contra plazo pactado por proveedor mediante <code>AVERAGEX</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-footer">
+        <span class="note">Caso práctico con datos simulados bajo criterios reales de Tesorería y riesgo crediticio. Archivo .pbix disponible bajo solicitud.</span>
+      </div>
+    </article>
+
     <!--
       PARA AGREGAR UN FUTURO PROYECTO:
       Duplica un bloque <article class="project-card"> ... </article>, cambia el identificador
@@ -582,7 +664,29 @@
           src: "https://raw.githubusercontent.com/Pablo-Finanzas/fpa-monitor-pvm-opex-powerbi/main/imagenes/04_modelo_datos.png",
           caption: "Esquema dimensional con tres tablas de hechos, cuatro dimensiones y tablas auxiliares para P&L y PVM."
         }
-      ]
+      ],
+      ccc: [
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/powerbi-working-capital-ccc/main/imagenes/01_resumen_ccc.png",
+    caption: "Evolución mensual 2025–2026 de CCC vs. KTNO, tendencia de DSO, DIO y DPO y composición del capital de trabajo al corte."
+  },
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/powerbi-working-capital-ccc/main/imagenes/02_cartera_credito.png",
+    caption: "Aging dinámico por tramos de vencimiento, concentración de morosidad por segmento y control de límites de crédito."
+  },
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/powerbi-working-capital-ccc/main/imagenes/03_inventarios_cxp.png",
+    caption: "Curva Pareto ABC (80/20) de inventarios críticos, seguimiento de cadena fría y auditoría de pagos anticipados a proveedores."
+  },
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/powerbi-working-capital-ccc/main/imagenes/04_detalle_facturas.png",
+    caption: "Vista oculta de Drill-through a nivel factura abierta con días vencidos y trazabilidad operativa por cliente."
+  },
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/powerbi-working-capital-ccc/main/imagenes/05_modelo_datos.png",
+    caption: "Modelo dimensional en esquema de estrella con 3 tablas de hechos, 4 dimensiones, Dim_Aging y tabla de medidas DAX."
+  }
+]
     };
 
     function showSlide(projectId, index, btn) {
