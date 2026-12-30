@@ -361,6 +361,11 @@
         <span class="tab-eyebrow">Proyecto 03 · CCC &amp; Riesgo crediticio</span>
         <span class="tab-title">Monitor de Capital de Trabajo: CCC, Cartera y Pareto ABC</span>
       </button>
+
+      <button class="project-tab" onclick="showProject('fiscal', this)">
+        <span class="tab-eyebrow">Proyecto 04 · Auditoría Fiscal &amp; NIF</span>
+        <span class="tab-title">Monitor Contable–Fiscal: SAT vs. ERP, IVA y Balanza NIF</span>
+      </button>
     </div>
 
     <!-- PROYECTO 1 -->
@@ -605,6 +610,86 @@
       </div>
     </article>
 
+    <!-- PROYECTO 4 -->
+    <article class="project-card" id="proj-fiscal">
+      <div class="project-header">
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">DAX &amp; Power Query</span>
+          <span class="tag">Conciliación SAT vs. ERP</span>
+          <span class="tag">IVA &amp; Art. 69-B</span>
+          <span class="tag">Balanza NIF</span>
+        </div>
+        <h2>Monitor Contable–Fiscal: Conciliación SAT vs. ERP y Balanza NIF</h2>
+        <p>
+          Tablero ejecutivo de 3 vistas sobre modelo en esquema de estrella (2025–2026) orientado a auditoría
+          preventiva (Vigilancia Profunda), integrando conciliación de CFDIs 4.0 contra pólizas contables,
+          control de IVA en flujo de efectivo, detección de riesgos 69-B y Balanza de Comprobación bajo NIF.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Dif. Ingresos (SAT vs. ERP)</div>
+          <div class="kpi-value">-$119.60K (-0.47%)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Dif. Gastos (sin Nómina)</div>
+          <div class="kpi-value">-$262.55K (-2.04%)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Cuadre Partida Doble (NIF)</div>
+          <div class="kpi-value">$0.00 ($101.84M)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Exposición Fiscal Detectada</div>
+          <div class="kpi-value alert">$1.53M (11 RFCs)</div>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" onclick="showSlide('fiscal', 0, this)">01 | SAT vs. ERP</button>
+          <button class="tab-btn" onclick="showSlide('fiscal', 1, this)">02 | IVA y Riesgos</button>
+          <button class="tab-btn" onclick="showSlide('fiscal', 2, this)">03 | Balanza NIF</button>
+          <button class="tab-btn" onclick="showSlide('fiscal', 3, this)">04 | Modelo Estrella</button>
+        </div>
+
+        <div class="viewer-frame" onclick="openModal('fiscal')">
+          <img id="mainSlide-fiscal"
+               src="https://raw.githubusercontent.com/Pablo-Finanzas/conciliacion-contable-fiscal-powerbi/main/imagenes/01_conciliacion_sat_erp.png"
+               alt="Vista del tablero de Conciliación Contable-Fiscal en Power BI" />
+        </div>
+        <div class="viewer-caption">
+          <span id="slideCaption-fiscal">Conciliación mensual y por contraparte de ingresos gravados y costos/gastos operativos (CFDI 4.0 vs. Pólizas ERP).</span>
+          <span>Haz clic en la imagen para ampliar</span>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div>
+          <h3>Principales hallazgos fiscales y contables</h3>
+          <ul>
+            <li><strong>Discrepancias SAT vs. ERP:</strong> Diferencias acumuladas de -$119.60K (-0.47%) en ingresos y -$262.55K (-2.04%) en gastos operativos (sin nómina 601.07), originadas por CFDIs cancelados aún contabilizados, facturas omitidas y errores de captura.</li>
+            <li><strong>Exposición fiscal de $1.53M (11 contrapartes):</strong> Concentrada en Art. 69-B ($769.00K entre Omega en estatus Definitivo y Delta en Presunto), 8 CFDIs cancelados ($614.10K) y 8 pólizas de gasto operativo sin UUID ($145.45K).</li>
+            <li><strong>Flujo de IVA e integridad NIF:</strong> Tras un 2025 en $0.00 de variación, 2026 abre brechas de +$16.29K en IVA trasladado y +$10.66K en acreditable; la Balanza NIF cuadra exacto en $0.00 (Activo $15.93M = Pasivo $4.53M + Capital $3.35M + Utilidad $8.05M).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Arquitectura técnica y DAX</h3>
+          <ul>
+            <li><strong>IVA en flujo con relaciones múltiples:</strong> Activación dinámica de las relaciones inactivas <code>Fecha_Pago</code> y <code>Fecha_Cancelacion</code> mediante <code>USERELATIONSHIP</code> y validación <code>&lt;&gt; BLANK()</code> para cuadrar contra las cuentas 208.01 y 118.01.</li>
+            <li><strong>Semáforo de auditoría 69-B:</strong> Clasificación jerárquica en cascada con <code>SWITCH(TRUE(), ...)</code> protegida con <code>HASONEVALUE</code> para limpiar totales, combinando <code>IN {"Presunto", "Definitivo"}</code> y detección de pólizas sin UUID (<code>= BLANK()</code>).</li>
+            <li><strong>Balanza NIF histórica:</strong> Iteración cuenta por cuenta con <code>SUMX</code> e <code>IF</code> según naturaleza contable (Deudora/Acreedora) y <code>VAR</code>/<code>RETURN</code> con <code>FILTER(ALL(Dim_Calendario))</code> para acumular Balance General sin alterar el Estado de Resultados del periodo ($2.69M en 2026).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-footer">
+        <span class="note">Caso práctico con datos simulados bajo criterios CFDI 4.0, Art. 69-B CFF y NIF. Archivo .pbix disponible bajo solicitud.</span>
+      </div>
+    </article>
+
     <!--
       PARA AGREGAR UN FUTURO PROYECTO:
       Duplica un bloque <article class="project-card"> ... </article>, cambia el identificador
@@ -690,6 +775,24 @@
   {
     src: "https://raw.githubusercontent.com/Pablo-Finanzas/monitor-capital-ccc-powerbi/main/imagenes/05_modelo_datos.png",
     caption: "Modelo dimensional en esquema de estrella con 3 tablas de hechos, 4 dimensiones, Dim_Aging y tabla de medidas DAX."
+  }
+  ],
+      fiscal: [
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/conciliacion-contable-fiscal-powerbi/main/imagenes/01_conciliacion_sat_erp.png",
+    caption: "Conciliación mensual y por contraparte de ingresos gravados y costos/gastos operativos (CFDI 4.0 vs. Pólizas ERP)."
+  },
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/conciliacion-contable-fiscal-powerbi/main/imagenes/02_iva_riesgos_fiscales.png",
+    caption: "Auditoría de IVA en flujo de efectivo y priorización de exposición fiscal ($1.53M) por Art. 69-B, CFDIs cancelados y gastos sin UUID."
+  },
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/conciliacion-contable-fiscal-powerbi/main/imagenes/03_balanza_nif.png",
+    caption: "Balanza de Comprobación NIF en corte 2026 con cuadre de partida doble ($0.00), saldos históricos en Balance y resultados del periodo."
+  },
+  {
+    src: "https://raw.githubusercontent.com/Pablo-Finanzas/conciliacion-contable-fiscal-powerbi/main/imagenes/04_modelo_datos.png",
+    caption: "Modelo en esquema de estrella con 5 tablas, 7 relaciones (2 inactivas de fecha) y 32 medidas DAX organizadas en 5 carpetas."
   }
 ]
     };
